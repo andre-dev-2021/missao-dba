@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS enderecos (
     bairro      VARCHAR(100) NOT NULL,
     cidade      VARCHAR(100) NOT NULL,
     uf          VARCHAR(2) NOT NULL,
+    tipo        VARCHAR(50),
     cep         VARCHAR(8) NOT NULL,
     CONSTRAINT fk_cliente_id
         FOREIGN KEY (cliente_id)
@@ -31,7 +32,7 @@ CREATE TABLE IF NOT EXISTS enderecos (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS livros (
+CREATE TABLE IF NOT EXISTS produto (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     titulo          VARCHAR(100) NOT NULL,
     isbn            VARCHAR(13) NOT NULL UNIQUE,
@@ -53,7 +54,7 @@ CREATE TABLE IF NOT EXISTS livro_autor (
     autor_id  INT NOT NULL,
     CONSTRAINT fk_livro_id
         FOREIGN KEY (livro_id)
-        REFERENCES livros (id)
+        REFERENCES produto (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     CONSTRAINT fk_autor_id
@@ -67,12 +68,11 @@ CREATE TABLE IF NOT EXISTS livro_autor (
 CREATE TABLE IF NOT EXISTS pedidos (
     id                    INT AUTO_INCREMENT PRIMARY KEY,
     cliente_id            INT NOT NULL,
-    email                 VARCHAR(100) NOT NULL,
     data_criacao          DATETIME DEFAULT CURRENT_TIMESTAMP(),
     data_atualizacao      DATETIME DEFAULT CURRENT_TIMESTAMP()
                           ON UPDATE CURRENT_TIMESTAMP(),
     data_previsao_entrega DATETIME,
-    status                VARCHAR(25) DEFAULT 'efetuado',
+    status                VARCHAR(25) DEFAULT 'recebido',
     CONSTRAINT fk_cliente_ped
         FOREIGN KEY (cliente_id)
         REFERENCES clientes (id)
@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS item_pedido (
         ON UPDATE CASCADE,
     CONSTRAINT fk_livro_itm
         FOREIGN KEY (livro_id)
-        REFERENCES livros (id)
+        REFERENCES produto (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     PRIMARY KEY (pedido_id, livro_id)

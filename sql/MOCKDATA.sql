@@ -1,8 +1,13 @@
 -- MOCKDATA.sql
 -- Criado em: 13/08/2026
 -- Gerado por GEN AI.
+-- Atualizado em: 14/08/2026 - Alterações conforme diagrama ER
 
 USE livraria_db;
+
+-- =========================================================
+-- 1. CLIENTES
+-- =========================================================
 
 INSERT INTO clientes
     (id, nome, email, senha_hash, cpf, telefone)
@@ -24,18 +29,18 @@ VALUES
 -- =========================================================
 
 INSERT INTO enderecos
-    (id, cliente_id, logradouro, numero, bairro, cidade, uf, cep)
+    (id, cliente_id, logradouro, numero, bairro, cidade, uf, tipo, cep)
 VALUES
-    (1,  1,  'Rua das Flores',       '100', 'Centro',       'São Paulo',      'SP', '01001000'),
-    (2,  2,  'Av. Paulista',         '1500','Bela Vista',   'São Paulo',      'SP', '01310000'),
-    (3,  3,  'Rua Augusta',          '450', 'Consolação',   'São Paulo',      'SP', '01305000'),
-    (4,  4,  'Rua Oscar Freire',     '800', 'Pinheiros',    'São Paulo',      'SP', '01426000'),
-    (5,  5,  'Rua Vergueiro',        '1200','Vila Mariana', 'São Paulo',      'SP', '04102001'),
-    (6,  6,  'Rua Haddock Lobo',     '300', 'Cerqueira César','São Paulo',    'SP', '01414000'),
-    (7,  7,  'Rua da Consolação',    '900', 'Consolação',   'São Paulo',      'SP', '01302000'),
-    (8,  8,  'Rua Moema',            '250', 'Moema',        'São Paulo',      'SP', '04523000'),
-    (9,  9,  'Rua Faria Lima',       '1800','Itaim Bibi',   'São Paulo',      'SP', '01451001'),
-    (10, 10, 'Rua Liberdade',        '75',  'Liberdade',    'São Paulo',      'SP', '01503000');
+    (1,  1,  'Rua das Flores',       '100', 'Centro',       'São Paulo',      'SP', 'residencial', '01001000'),
+    (2,  2,  'Av. Paulista',         '1500','Bela Vista',   'São Paulo',      'SP', 'comercial', '01310000'),
+    (3,  3,  'Rua Augusta',          '450', 'Consolação',   'São Paulo',      'SP', 'residencial', '01305000'),
+    (4,  4,  'Rua Oscar Freire',     '800', 'Pinheiros',    'São Paulo',      'SP', 'residencial', '01426000'),
+    (5,  5,  'Rua Vergueiro',        '1200','Vila Mariana', 'São Paulo',      'SP', 'comercial', '04102001'),
+    (6,  6,  'Rua Haddock Lobo',     '300', 'Cerqueira César','São Paulo',    'SP', 'residencial', '01414000'),
+    (7,  7,  'Rua da Consolação',    '900', 'Consolação',   'São Paulo',      'SP', 'residencial', '01302000'),
+    (8,  8,  'Rua Moema',            '250', 'Moema',        'São Paulo',      'SP', 'residencial', '04523000'),
+    (9,  9,  'Rua Faria Lima',       '1800','Itaim Bibi',   'São Paulo',      'SP', 'comercial', '01451001'),
+    (10, 10, 'Rua Liberdade',        '75',  'Liberdade',    'São Paulo',      'SP', 'residencial', '01503000');
 
 
 -- =========================================================
@@ -58,10 +63,10 @@ VALUES
 
 
 -- =========================================================
--- 4. LIVROS
+-- 4. PRODUTOS
 -- =========================================================
 
-INSERT INTO livros
+INSERT INTO produto
     (id, titulo, isbn, editora, genero, edicao, valor_unitario, num_paginas, idioma)
 VALUES
     (1,  'Dom Casmurro',                    '978000000001', 'Editora Clássicos', 'Romance',     1, 39.90, 256, 'Português'),
@@ -105,108 +110,33 @@ VALUES
 -- =========================================================
 
 INSERT INTO pedidos
-    (id, cliente_id, email, data_criacao, data_atualizacao,
-     data_previsao_entrega, status)
+    (id, cliente_id, data_criacao, data_previsao_entrega, status)
 VALUES
-    (1,  1,  'joao.silva@email.com',
-        '2026-07-01 09:15:00', '2026-07-02 10:00:00',
-        '2026-07-07', 'entregue'),
-
-    (2,  2,  'maria.oliveira@email.com',
-        '2026-07-02 14:30:00', '2026-07-03 09:20:00',
-        '2026-07-09', 'entregue'),
-
-    (3,  3,  'carlos.santos@email.com',
-        '2026-07-03 11:10:00', '2026-07-04 15:00:00',
-        '2026-07-10', 'enviado'),
-
-    (4,  4,  'ana.souza@email.com',
-        '2026-07-04 16:45:00', '2026-07-05 08:30:00',
-        '2026-07-11', 'enviado'),
-
-    (5,  5,  'pedro.costa@email.com',
-        '2026-07-05 10:20:00', '2026-07-05 10:20:00',
-        '2026-07-12', 'em preparo'),
-
-    (6,  6,  'juliana.lima@email.com',
-        '2026-07-06 13:40:00', '2026-07-07 09:10:00',
-        '2026-07-13', 'entregue'),
-
-    (7,  7,  'lucas.almeida@email.com',
-        '2026-07-07 17:25:00', '2026-07-08 11:30:00',
-        '2026-07-14', 'enviado'),
-
-    (8,  8,  'fernanda.rocha@email.com',
-        '2026-07-08 08:50:00', '2026-07-08 08:50:00',
-        '2026-07-15', 'em preparo'),
-
-    (9,  9,  'rafael.martins@email.com',
-        '2026-07-09 12:15:00', '2026-07-10 14:00:00',
-        '2026-07-16', 'entregue'),
-
-    (10, 10, 'camila.ferreira@email.com',
-        '2026-07-10 15:30:00', '2026-07-11 10:20:00',
-        '2026-07-17', 'enviado'),
-
-    (11, 1,  'joao.silva@email.com',
-        '2026-07-11 09:40:00', '2026-07-11 09:40:00',
-        '2026-07-18', 'em preparo'),
-
-    (12, 2,  'maria.oliveira@email.com',
-        '2026-07-12 14:05:00', '2026-07-13 08:00:00',
-        '2026-07-19', 'entregue'),
-
-    (13, 3,  'carlos.santos@email.com',
-        '2026-07-13 10:55:00', '2026-07-14 13:30:00',
-        '2026-07-20', 'enviado'),
-
-    (14, 4,  'ana.souza@email.com',
-        '2026-07-14 18:10:00', '2026-07-15 09:00:00',
-        '2026-07-21', 'em preparo'),
-
-    (15, 5,  'pedro.costa@email.com',
-        '2026-07-15 11:25:00', '2026-07-16 10:15:00',
-        '2026-07-22', 'entregue'),
-
-    (16, 6,  'juliana.lima@email.com',
-        '2026-07-16 16:00:00', '2026-07-17 12:00:00',
-        '2026-07-23', 'enviado'),
-
-    (17, 7,  'lucas.almeida@email.com',
-        '2026-07-17 09:30:00', '2026-07-17 09:30:00',
-        '2026-07-24', 'em preparo'),
-
-    (18, 8,  'fernanda.rocha@email.com',
-        '2026-07-18 13:15:00', '2026-07-19 10:30:00',
-        '2026-07-25', 'entregue'),
-
-    (19, 9,  'rafael.martins@email.com',
-        '2026-07-19 15:45:00', '2026-07-20 08:45:00',
-        '2026-07-26', 'enviado'),
-
-    (20, 10, 'camila.ferreira@email.com',
-        '2026-07-20 10:10:00', '2026-07-20 10:10:00',
-        '2026-07-27', 'em preparo'),
-
-    (21, 1,  'joao.silva@email.com',
-        '2026-07-21 14:35:00', '2026-07-22 09:30:00',
-        '2026-07-28', 'entregue'),
-
-    (22, 2,  'maria.oliveira@email.com',
-        '2026-07-22 08:20:00', '2026-07-23 11:00:00',
-        '2026-07-29', 'enviado'),
-
-    (23, 3,  'carlos.santos@email.com',
-        '2026-07-23 17:50:00', '2026-07-24 10:00:00',
-        '2026-07-30', 'em preparo'),
-
-    (24, 4,  'ana.souza@email.com',
-        '2026-07-24 12:40:00', '2026-07-25 09:20:00',
-        '2026-07-31', 'em preparo'),
-
-    (25, 5,  'pedro.costa@email.com',
-        '2026-07-25 16:15:00', '2026-07-26 14:10:00',
-        '2026-08-01', 'em preparo');
+    (1,  1,  '2026-07-01 09:15:00', '2026-07-07', 'entregue'),
+    (2,  2,  '2026-07-02 14:30:00', '2026-07-09', 'entregue'),
+    (3,  3,  '2026-07-03 11:10:00', '2026-07-10', 'enviado'),
+    (4,  4,  '2026-07-04 16:45:00', '2026-07-11', 'enviado'),
+    (5,  5,  '2026-07-05 10:20:00', '2026-07-12', 'em preparo'),
+    (6,  6,  '2026-07-06 13:40:00', '2026-07-13', 'entregue'),
+    (7,  7,  '2026-07-07 17:25:00', '2026-07-14', 'enviado'),
+    (8,  8,  '2026-07-08 08:50:00', '2026-07-15', 'em preparo'),
+    (9,  9,  '2026-07-09 12:15:00', '2026-07-16', 'entregue'),
+    (10, 10, '2026-07-10 15:30:00', '2026-07-17', 'enviado'),
+    (11, 1,  '2026-07-11 09:40:00', '2026-07-18', 'em preparo'),
+    (12, 2,  '2026-07-12 14:05:00', '2026-07-19', 'entregue'),
+    (13, 3,  '2026-07-13 10:55:00', '2026-07-20', 'enviado'),
+    (14, 4,  '2026-07-14 18:10:00', '2026-07-21', 'em preparo'),
+    (15, 5,  '2026-07-15 11:25:00', '2026-07-22', 'entregue'),
+    (16, 6,  '2026-07-16 16:00:00', '2026-07-23', 'enviado'),
+    (17, 7,  '2026-07-17 09:30:00', '2026-07-24', 'em preparo'),
+    (18, 8,  '2026-07-18 13:15:00', '2026-07-25', 'entregue'),
+    (19, 9,  '2026-07-19 15:45:00', '2026-07-26', 'enviado'),
+    (20, 10, '2026-07-20 10:10:00', '2026-07-27', 'em preparo'),
+    (21, 1,  '2026-07-21 14:35:00', '2026-07-28', 'entregue'),
+    (22, 2,  '2026-07-22 08:20:00', '2026-07-29', 'enviado'),
+    (23, 3,  '2026-07-23 17:50:00', '2026-07-30', 'em preparo'),
+    (24, 4,  '2026-07-24 12:40:00', NULL, 'em preparo'),
+    (25, 5,  '2026-07-25 16:15:00', NULL, 'recebido');
 
 
 -- =========================================================

@@ -3,14 +3,14 @@
 ```mermaid
 
 erDiagram
-    clientes ||--o{ pedidos : realiza
-    clientes ||--o{ enderecos : possui
-    pedidos ||--|{ item_pedido : contêm
-    livros ||--o{ item_pedido : inclui
-    autores ||--|{ livro_autor : escreve
-    livros ||--o{ livro_autor: possui
+    Cliente ||--o{ Pedido : realiza
+    Cliente ||--o{ Endereco : possui
+    Pedido ||--|{ Item_Pedido : contêm
+    Produto ||--o{ Item_Pedido : incluido_em
+    Autor ||--|{ Livro_Autor : escreve
+    Produto ||--o{ Livro_Autor: escrito_por
 
-    clientes {
+    Cliente {
         int         id
         varchar     nome
         varchar     email
@@ -18,7 +18,7 @@ erDiagram
         varchar     cpf
         varchar     telefone
     }
-    enderecos {
+    Endereco {
         int         id
         int         cliente_id
         varchar     logradouro
@@ -29,14 +29,14 @@ erDiagram
         varchar     tipo
         varchar     cep
     }
-    pedidos {
+    Pedido {
         int         id
         int         cliente_id
         date        data_criacao
         date        data_previsao_entrega
         varchar     status
     }
-    livros {
+    Produto {
         int         id
         varchar     titulo
         varchar     isbn
@@ -47,17 +47,17 @@ erDiagram
         int         num_paginas
         varchar     idioma
     }
-    item_pedido {
+    Item_Pedido {
         int         pedido_id
         int         livro_id
         int         quantidade
         decimal     subtotal
     }
-    autores {
+    Autor {
         int         id
         varchar     nome
     }
-    livro_autor {
+    Livro_Autor {
         int         livro_id
         int         autor_id
     }
