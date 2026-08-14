@@ -16,7 +16,6 @@ erDiagram
         varchar     email
         varchar     senha_hash
         varchar     cpf
-        varchar     endereco
         varchar     telefone
     }
     enderecos {
@@ -41,7 +40,6 @@ erDiagram
         int         id
         varchar     titulo
         varchar     isbn
-        varchar     autor
         varchar     editora
         varchar     genero
         int         edicao
