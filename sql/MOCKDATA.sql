@@ -66,7 +66,7 @@ VALUES
 -- 4. PRODUTOS
 -- =========================================================
 
-INSERT INTO produto
+INSERT INTO produtos
     (id, titulo, isbn, editora, genero, edicao, valor_unitario, num_paginas, idioma)
 VALUES
     (1,  'Dom Casmurro',                    '978000000001', 'Editora Clássicos', 'Romance',     1, 39.90, 256, 'Português'),

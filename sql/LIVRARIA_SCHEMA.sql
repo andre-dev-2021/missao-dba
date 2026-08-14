@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS enderecos (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS produto (
+CREATE TABLE IF NOT EXISTS produtos (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     titulo          VARCHAR(100) NOT NULL,
     isbn            VARCHAR(13) NOT NULL UNIQUE,
