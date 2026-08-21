@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS livro_autor (
     autor_id  INT NOT NULL,
     CONSTRAINT fk_livro_id
         FOREIGN KEY (livro_id)
-        REFERENCES produto (id)
+        REFERENCES produtos (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     CONSTRAINT fk_autor_id
@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS item_pedido (
         ON UPDATE CASCADE,
     CONSTRAINT fk_livro_itm
         FOREIGN KEY (livro_id)
-        REFERENCES produto (id)
+        REFERENCES produtos (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     PRIMARY KEY (pedido_id, livro_id)
